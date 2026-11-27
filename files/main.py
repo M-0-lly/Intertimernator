@@ -27,6 +27,7 @@ from textual.containers import Container
 
 
 
+# Main-App of the app
 class Intertimernator(App):
 
     CSS = """
@@ -44,12 +45,14 @@ class Intertimernator(App):
 
 
 
+    # Sets the timer to none when the app is mounted
     def __init__(self) -> None:
         super().__init__()
         self.timer = None
 
 
 
+    # Composition of the app
     def compose(self):
 
         headline = r"""
@@ -74,6 +77,7 @@ class Intertimernator(App):
 
 
 
+    # Method to run msg.exe as a separate window
     def run_msg(self) -> None:
 
         app_dir = Path(sys.executable).resolve().parent
@@ -86,6 +90,7 @@ class Intertimernator(App):
 
 
 
+    # Method to run msgeditor.exe as a separate window
     def run_msgeditor(self) -> None:
 
         app_dir = Path(sys.executable).resolve().parent
@@ -96,6 +101,9 @@ class Intertimernator(App):
             creationflags=subprocess.CREATE_NEW_CONSOLE,
         )
 
+
+
+    # Method to control the Buttons
     def on_button_pressed(self, event: Button.Pressed) -> None:
         button_id = event.button.id
 

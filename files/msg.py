@@ -24,6 +24,7 @@ from textual.containers import Container
 
 
 
+# App that displays the configured message; use msgeditor.exe to configure
 class Msg(App):
 
     CSS = """
@@ -37,6 +38,7 @@ class Msg(App):
 
 
 
+    # Composition of the app
     def compose(self) -> ComposeResult:
 
         with open("_internal/msg.txt", "r") as f:
@@ -49,6 +51,7 @@ class Msg(App):
 
 
 
+    # Method to control the Buttons
     def on_button_pressed(self, event: Button.Pressed) -> None:
 
         if event.button.id == "close":

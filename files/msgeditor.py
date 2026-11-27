@@ -28,6 +28,7 @@ from textual.validation import Number
 
 
 
+# The Editor App, used to configure the Message + the time of each interval
 class MsgEditor(App):
 
     CSS = """
@@ -46,6 +47,9 @@ class MsgEditor(App):
             }
             """
 
+
+
+    # Composition of the app
     def compose(self) -> ComposeResult:
 
         headline = r"""
@@ -72,6 +76,7 @@ class MsgEditor(App):
 
 
 
+    # Method to run msg.exe as a separate window; same as in main.py
     def run_msg(self) -> None:
 
         app_dir = Path(sys.executable).resolve().parent
@@ -84,6 +89,7 @@ class MsgEditor(App):
 
 
 
+    # Method to control the Buttons
     def on_button_pressed(self, event: Button.Pressed):
 
         if event.button.id == "save":
