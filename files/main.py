@@ -27,7 +27,7 @@ from textual.containers import Container
 
 
 
-class Timernator(App):
+class Intertimernator(App):
 
     CSS = """
         #interface {
@@ -137,4 +137,4 @@ class Timernator(App):
 
 
 if __name__ == "__main__":
-    Timernator().run()
+    Intertimernator().run()
