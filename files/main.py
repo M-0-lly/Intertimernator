@@ -231,11 +231,14 @@ class Settings(Screen):
                 self.app.pop_screen()
 
             elif event.button.id == "set":
+
                 value = self.query_one("#intervals", Input).value
+
                 try:
                     rawvalue = int(value)
                 except ValueError:
                     return
+
                 if rawvalue > 0:
                     Path("_internal/intervals.txt").write_text(value, encoding="utf-8")
                 else:
