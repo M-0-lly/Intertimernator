@@ -19,16 +19,15 @@
 from pathlib import Path
 import sys
 import subprocess
-from textual.widgets import Button, Static
-from textual.app import App
-from textual.containers import Container
+from textual.widgets import Button, Static, Input, TextArea
+from textual.app import App, Screen, ComposeResult
+from textual.containers import Container, Horizontal
 
 
 
 
 
-# Main-App of the app
-class Intertimernator(App):
+class Mainscreen(Screen):
 
     CSS = """
         Button {
@@ -143,11 +142,115 @@ class Intertimernator(App):
 
             self.query_one("#start", Button).disabled = False
             self.query_one("#stop", Button).disabled = True
-            self.run_msgeditor()
+            self.app.push_screen("settings")
 
         elif button_id == "close":
             self.exit()
 
+
+
+class Settings(Screen):
+
+    CSS = """
+                Screen {
+                    align-horizontal: center;
+                }
+                #headline {
+                    color: red;
+                    text-align: center;
+                }
+                #buttons {
+                    align: center middle;
+                }
+                #intervals {
+                    align: center middle;
+                }
+                Button {
+                    background: darkred;
+                    color: white;
+                }
+                Button:hover {
+                    background: red;
+                    color: white;
+                }
+                Input, TextArea {
+                    background: darkred;
+                    color: white;
+                    border: round #720000;
+                }
+                #setintervals {
+                    align: center middle;
+                }
+                """
+
+    def compose(self) -> ComposeResult:
+        headline = r"""
+                 (                                   
+         )\ )        )   )                   
+        (()/(  (  ( /(( /((        (  (      
+         /(_))))\ )\())\())\  (    )\))( (   
+        (_)) /((_|_))(_))((_) )\ )((_))\ )\  
+        / __(_)) | |_| |_ (_)_(_/( (()(_|(_) 
+        \__ Y -_)|  _|  _|| | ' \)) _` |(_-< 
+        |___|___| \__|\__||_|_||_|\__, |/__/ 
+                                  |___/      """ + "\n"
+
+        yield Static(headline, id="headline")
+        yield Input(placeholder="Intervals in Minutes", type="integer", id="intervals")
+        yield Horizontal(
+            Button("Set", id="set"), id="setintervals"
+        )
+        yield Static()
+        yield TextArea(id="msgeditor", placeholder="Type in your message and hit safe!")
+        yield Horizontal(
+            Button("Save", id="save"),
+            Button("Preview", id="preview"),
+            Button("Back", id="cancel"), id="buttons"
+        )
+
+    def run_msg(self) -> None:
+
+        app_dir = Path(sys.executable).resolve().parent
+        msg_exe = app_dir / "_internal/msg.exe"
+
+        subprocess.Popen(
+            [str(msg_exe)],
+            creationflags=subprocess.CREATE_NEW_CONSOLE,
+        )
+
+    def on_button_pressed(self, event: Button.Pressed):
+
+            if event.button.id == "save":
+                msg = self.query_one("#msgeditor", TextArea).text
+                Path("_internal/msg.txt").write_text(msg, encoding="utf-8")
+
+            elif event.button.id == "preview":
+                self.run_msg()
+
+            elif event.button.id == "cancel":
+                self.app.pop_screen()
+
+            elif event.button.id == "set":
+                value = self.query_one("#intervals", Input).value
+                try:
+                    rawvalue = int(value)
+                except ValueError:
+                    return
+                if rawvalue > 0:
+                    Path("_internal/intervals.txt").write_text(value, encoding="utf-8")
+                else:
+                    return
+
+
+
+class Intertimernator(App):
+    SCREENS = {
+        "mainscreen": Mainscreen,
+        "settings": Settings,
+    }
+
+    def on_mount(self) -> None:
+        self.push_screen("mainscreen")
 
 
 
