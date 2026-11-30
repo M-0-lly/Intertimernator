@@ -235,6 +235,9 @@ class Settings(Screen):
                 self.run_msg()
 
             elif event.button.id == "cancel":
+
+                self.query_one("#intervals", Input).clear()
+                self.query_one("#msgeditor", TextArea).clear()
                 self.app.pop_screen()
 
             elif event.button.id == "set":
@@ -255,7 +258,7 @@ class Settings(Screen):
                     encoding="utf-8"
                 ).strip()
                 interval = int(interval)
-
+                self.query_one("#intervals", Input).clear()
                 if interval > 1:
                     self.query_one("#current", Static).update(f"\n  Currently: {interval} minutes")
                 elif interval == 1:
