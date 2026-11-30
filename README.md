@@ -34,7 +34,7 @@ Check out the ["Planned features"](#construction-planned-features-construction) 
 ---
 
 ### :construction: Planned features :construction:
-- [ ] Configurable intervals
+- [x] Configurable intervals
 - [x] In-App customization of the reminder-message
 - [ ] Button clicking sound-effects
 
