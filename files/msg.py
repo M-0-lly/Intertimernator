@@ -34,6 +34,14 @@ class Msg(App):
             #interface {
                 align: center middle;
             }
+            Button {
+                background: darkred;
+                color: white;
+            }
+            Button:hover {
+                background: red;
+                color: white;
+            }
             """
 
 

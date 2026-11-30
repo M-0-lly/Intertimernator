@@ -21,7 +21,7 @@ import sys
 import subprocess
 from textual.widgets import Button, Static, TextArea, Input
 from textual.app import App, ComposeResult
-from textual.containers import Horizontal
+from textual.containers import Horizontal, Container, Vertical
 from textual.validation import Number
 
 
@@ -32,6 +32,9 @@ from textual.validation import Number
 class MsgEditor(App):
 
     CSS = """
+            Screen {
+                align-horizontal: center;
+            }
             #headline {
                 color: red;
                 text-align: center;
@@ -42,7 +45,20 @@ class MsgEditor(App):
             #intervals {
                 align: center middle;
             }
-            #set {
+            Button {
+                background: darkred;
+                color: white;
+            }
+            Button:hover {
+                background: red;
+                color: white;
+            }
+            Input, TextArea {
+                background: darkred;
+                color: white;
+                border: round #720000;
+            }
+            #setintervals {
                 align: center middle;
             }
             """
@@ -64,8 +80,10 @@ class MsgEditor(App):
                           |___/      """ + "\n"
 
         yield Static(headline, id="headline")
-        yield Input(placeholder = "Intervals in Minutes", type="integer", id="intervals")
-        yield Button("Set", id="set")
+        yield Input(placeholder="Intervals in Minutes", type="integer", id="intervals")
+        yield Horizontal(
+            Button("Set", id="set"), id="setintervals"
+        )
         yield Static()
         yield TextArea(id="msgeditor", placeholder="Type in your message and hit safe!")
         yield Horizontal(
@@ -104,8 +122,14 @@ class MsgEditor(App):
 
         elif event.button.id == "set":
             value = self.query_one("#intervals", Input).value
-            Path("_internal/intervals.txt").write_text(value, encoding="utf-8")
-
+            try:
+                rawvalue = int(value)
+            except ValueError:
+                return
+            if rawvalue > 0:
+                Path("_internal/intervals.txt").write_text(value, encoding="utf-8")
+            else:
+                return
 
 
 

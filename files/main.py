@@ -31,8 +31,13 @@ from textual.containers import Container
 class Intertimernator(App):
 
     CSS = """
-        Screen {
-             scrollbar-visibility: hidden;
+        Button {
+            background: darkred;
+            color: white;
+        }
+        Button:hover {
+            background: red;
+            color: white;
         }
         #interface {
             align: center middle;
