@@ -1,5 +1,5 @@
 #define MyAppName "Intertimernator"
-#define MyAppVersion "1.2.0"
+#define MyAppVersion "1.3.0"
 #define MyAppExeName "Intertimernator.exe"
 
 [Setup]
@@ -21,8 +21,8 @@ Name: "{app}\_internal"; Attribs: hidden
 Name: "{app}\uninstall"; Attribs: hidden
 
 [Files]
-Source: "dist\Intertimernator\Intertimernator.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "dist\Intertimernator\_internal\*"; DestDir: "{app}\_internal"; Flags: ignoreversion recursesubdirs createallsubdirs
+Source: "builds\Intertimernator\Intertimernator.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "builds\Intertimernator\_internal\*"; DestDir: "{app}\_internal"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
