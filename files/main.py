@@ -145,7 +145,7 @@ class Mainscreen(Screen):
             self.app.push_screen("settings")
 
         elif button_id == "close":
-            self.exit()
+            self.app.exit()
 
 
 
