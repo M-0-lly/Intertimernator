@@ -184,6 +184,12 @@ class Settings(Screen):
                 """
 
     def compose(self) -> ComposeResult:
+
+        interval = Path("_internal/intervals.txt").read_text(
+            encoding="utf-8"
+        ).strip()
+        interval = int(interval)
+
         headline = r"""
                  (                                   
          )\ )        )   )                   
@@ -198,7 +204,8 @@ class Settings(Screen):
         yield Static(headline, id="headline")
         yield Input(placeholder="Intervals in Minutes", type="integer", id="intervals")
         yield Horizontal(
-            Button("Set", id="set"), id="setintervals"
+            Button("Set", id="set"),
+            Static(f"\n  Currently: {interval} minutes", id="current"), id="setintervals"
         )
         yield Static()
         yield TextArea(id="msgeditor", placeholder="Type in your message and hit safe!")
@@ -243,6 +250,16 @@ class Settings(Screen):
                     Path("_internal/intervals.txt").write_text(value, encoding="utf-8")
                 else:
                     return
+
+                interval = Path("_internal/intervals.txt").read_text(
+                    encoding="utf-8"
+                ).strip()
+                interval = int(interval)
+
+                if interval > 1:
+                    self.query_one("#current", Static).update(f"\n  Currently: {interval} minutes")
+                elif interval == 1:
+                    self.query_one("#current", Static).update(f"\n  Currently: {interval} minute")
 
 
 
