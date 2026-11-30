@@ -149,6 +149,7 @@ class Mainscreen(Screen):
 
 
 
+
 class Settings(Screen):
 
     CSS = """
@@ -183,6 +184,8 @@ class Settings(Screen):
                 }
                 """
 
+
+
     def compose(self) -> ComposeResult:
 
         interval = Path("_internal/intervals.txt").read_text(
@@ -215,6 +218,8 @@ class Settings(Screen):
             Button("Back", id="cancel"), id="buttons"
         )
 
+
+
     def run_msg(self) -> None:
 
         app_dir = Path(sys.executable).resolve().parent
@@ -224,6 +229,8 @@ class Settings(Screen):
             [str(msg_exe)],
             creationflags=subprocess.CREATE_NEW_CONSOLE,
         )
+
+
 
     def on_button_pressed(self, event: Button.Pressed):
 
@@ -263,6 +270,7 @@ class Settings(Screen):
                     self.query_one("#current", Static).update(f"\n  Currently: {interval} minutes")
                 elif interval == 1:
                     self.query_one("#current", Static).update(f"\n  Currently: {interval} minute")
+
 
 
 
