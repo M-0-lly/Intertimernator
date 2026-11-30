@@ -31,6 +31,9 @@ from textual.containers import Container
 class Intertimernator(App):
 
     CSS = """
+        Screen {
+             scrollbar-visibility: hidden;
+        }
         #interface {
             align: center middle;
         } 
