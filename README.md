@@ -30,7 +30,7 @@ Don't, I don't want any donation. You can use the code however you like tho.
 
 ---
 
-###  Planned features
+###  Features
 - Configurable intervals
 - Customizable reminder-messages
 
