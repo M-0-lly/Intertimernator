@@ -10,7 +10,8 @@ As of now, the program can do the following:
 
 - Start the intervals
 - Pause the intervals
-- Configure the message
+- Configure intervals
+- Configure message
 - Close the app
 
 ---
@@ -21,10 +22,10 @@ As of now, the program can do the following:
 
 In the Main-Menu, you can start and pause the intervals.
 
-- Press "Start timer" to start the intervals. Every 15 Minutes, your [Message](#Message) will open as a separate window.
-- Press "Stop timer" to pause it. 
-- Press "Configure" to configure your message. A second window will open, the [Message-Editor](#Message-Editor)
-- Press "Close App" to close the app.
+- Hit "Start timer" to start the intervals. Every 15 Minutes, your [Message](#Message) will open as a separate window.
+- Hit "Stop timer" to pause it. 
+- Hit "Settings" to configure your message. A second window will open, the [Message-Editor](#Message-Editor). Your timer will automatically be paused when opening the settings.
+- Hit "Close App" to close the app.
 
 ---
 
@@ -32,12 +33,13 @@ In the Main-Menu, you can start and pause the intervals.
 
 ![Message-Editor](tutorialpics/msgeditor.png)
 
-In the Message-Editor, you can customize your message to your liking!
+In the Message-Editor, you can customize your message to your liking and set your intervals!
 
-Are you easily distracted? Do you forget to drink water a lot? Doesn't matter, type it in, Intertimernator will remind you (every 15 Minutes).
+Are you easily distracted? Do you forget to drink water a lot? Doesn't matter, type it in, Intertimernator will remind you.
 
-- Press "Save" to save your text. It will be displayed with the next interval. (Note: Make sure to start the timer again after finishing your editing)
-- Press "Preview" to get a preview of your message.
+- Type in your preferred intervals into the input-field and hit "Set". The current set interval is displayed right beside the "Set"-button.
+- Type in your message into the text-field and hit "Save" to save your text. It will be displayed in the next message. (Note: Make sure to start the timer again after finishing your editing)
+- Press "Preview" to get a preview of your message. A message-window will open as if you started the timer.
 - Press "Cancel" to close the editor (Note: Don't forget to save.)
 
 ---
