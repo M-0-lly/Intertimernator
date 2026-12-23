@@ -16,7 +16,7 @@ A small tui-interval-timer to remind you of anything
 ---
 
 ### Description
-Intertimernator is a simple interval-timer. You can set intervals in minutes. Every interval, a custom message will open up to remind you of whatever!
+Intertimernator is a simple interval-timer. You can set intervals in minutes. Every interval, a custom message will open up as a separate window to remind you of whatever!
 
 ![Intertimernator](pics/intertimernator.png)
 
@@ -25,7 +25,7 @@ If you forget to drink and / or eat often, are easily distracted or struggle to 
 ---
 
 ### How to contribute
-Don't, I don't want any donation. You can use the code however you like tho.
+I don't want any donation. You can use the code however you like tho.
 
 ---
 
@@ -43,9 +43,9 @@ Don't, I don't want any donation. You can use the code however you like tho.
 ---
 
 ### How to install
-Simply grab a setup from the releases-section and run it. You can choose a directory to install wherever you like, it'll run.
+Simply grab a setup.exe from the [releases-section](https://github.com/M-0-lly/Intertimernator/releases) and run it. You can choose a directory to install wherever you like, it'll run.
 
-Don't worry about the requirements.txt, you don't need to install anything for it to run.
+Note: Intertimernator only runs on Windows, and I am not planning to change that anytime soon.
 
 ### How to uninstall
 Simply run "Uninstall Intertimernator" within the programs' directory.
