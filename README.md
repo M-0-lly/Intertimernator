@@ -18,7 +18,7 @@ A small tui-interval-timer to remind you of anything
 ### Description
 Intertimernator is a simple interval-timer. You can set intervals in minutes. Every interval, a custom message will open up as a separate window to remind you of whatever!
 
-![Intertimernator](pics/intertimernator.png)
+![Intertimernator](pics/Intertimernator.png)
 
 If you forget to drink and / or eat often, are easily distracted or struggle to concentrate on important tasks, Intertimernator can help to keep your focus straight. 
 
