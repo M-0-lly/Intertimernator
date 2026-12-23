@@ -18,6 +18,8 @@ A small tui-interval-timer to remind you of anything
 ### Description
 Intertimernator is a simple interval-timer. You can set intervals in minutes. Every interval, a custom message will open up to remind you of whatever!
 
+![Intertimernator](pics/intertimernator.png)
+
 ---
 
 ### How to contribute
@@ -31,6 +33,8 @@ Don't, I don't want any donation. You can use the code however you like tho.
 ---
 
 ###  Features
+- Start timer
+- Pause timer
 - Configurable intervals
 - Customizable reminder-messages
 
