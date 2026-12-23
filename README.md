@@ -20,6 +20,8 @@ Intertimernator is a simple interval-timer. You can set intervals in minutes. Ev
 
 ![Intertimernator](pics/intertimernator.png)
 
+If you forget to drink and / or eat often, are easily distracted or struggle to concentrate on important tasks, Intertimernator can help to keep your focus straight. 
+
 ---
 
 ### How to contribute
