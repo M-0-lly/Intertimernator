@@ -16,27 +16,23 @@ A small tui-interval-timer to remind you of anything
 ---
 
 ### Description
-Intertimernator is a simple interval-timer. After pressing "Start Timer", a new terminal-window will open every 15 Minutes, displaying a custom message.
-Use it for work, for your projects, or whatever. It's a great tool if you're easily distracted!
+Intertimernator is a simple interval-timer. You can set intervals in minutes. Every interval, a custom message will open up to remind you of whatever!
 
 ---
 
 ### How to contribute
-Don't, I don't want any donation. You can use the code however you like tho, just don't sell it!
+Don't, I don't want any donation. You can use the code however you like tho.
 
 ---
 
 ### How does Intertimernator work?
 [Check out my tutorial](docs/tutorial.md), I try to keep it as up-to-date as possible.
 
-Check out the ["Planned features"](#construction-planned-features-construction) to see what I'm planning to add further.
-
 ---
 
-### :construction: Planned features :construction:
-- [x] Configurable intervals
-- [x] In-App customization of the reminder-message
-- [ ] Button clicking sound-effects
+###  Planned features
+- Configurable intervals
+- Customizable reminder-messages
 
 ---
 
@@ -46,4 +42,4 @@ Simply grab a setup from the releases-section and run it. You can choose a direc
 Don't worry about the requirements.txt, you don't need to install anything for it to run.
 
 ### How to uninstall
-Simply run the "Uninstall Intertimernator" within the uninstall-directory.
+Simply run "Uninstall Intertimernator" within the programs' directory.
